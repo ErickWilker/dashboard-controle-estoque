@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard de controle de estoque com CRUD de produtos, alertas de estoque baixo e indicadores — HTML, CSS e JavaScript puros.">
+  <title>Dashboard de Controle de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>📦 Controle de Estoque</h1>
+        <p class="subtitle">Dashboard de produtos, indicadores e alertas de reposição</p>
+      </div>
+      <button type="button" id="btn-restaurar" class="btn btn-ghost" title="Apaga os dados atuais e carrega novamente os produtos de exemplo">
+        Restaurar dados de exemplo
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Indicadores -->
+    <section class="cards" aria-label="Indicadores do estoque">
+      <article class="card">
+        <span class="card-label">Produtos cadastrados</span>
+        <strong class="card-value" id="ind-produtos">0</strong>
+        <span class="card-hint" id="ind-itens">0 itens no total</span>
+      </article>
+      <article class="card">
+        <span class="card-label">Valor total em estoque</span>
+        <strong class="card-value" id="ind-valor">R$ 0,00</strong>
+        <span class="card-hint">Quantidade × preço unitário</span>
+      </article>
+      <article class="card card-alert">
+        <span class="card-label">Itens em alerta</span>
+        <strong class="card-value" id="ind-alertas">0</strong>
+        <span class="card-hint">Quantidade ≤ estoque mínimo</span>
+      </article>
+    </section>
+
+    <!-- Alerta de estoque baixo -->
+    <section id="alerta-box" class="alerta-box hidden" aria-live="polite">
+      <strong>⚠ Estoque baixo:</strong>
+      <span id="alerta-texto"></span>
+    </section>
+
+    <!-- Formulário -->
+    <section class="panel">
+      <h2 id="form-titulo">Adicionar produto</h2>
+      <form id="form-produto" novalidate>
+        <input type="hidden" id="campo-id">
+        <div class="form-grid">
+          <label>
+            Nome *
+            <input type="text" id="campo-nome" placeholder="Ex.: Teclado mecânico ABNT2" required>
+          </label>
+          <label>
+            SKU *
+            <input type="text" id="campo-sku" placeholder="Ex.: TEC-001" required>
+          </label>
+          <label>
+            Categoria *
+            <select id="campo-categoria" required>
+              <option value="">Selecione…</option>
+              <option>Periféricos</option>
+              <option>Monitores</option>
+              <option>Armazenamento</option>
+              <option>Áudio</option>
+              <option>Rede</option>
+              <option>Acessórios</option>
+            </select>
+          </label>
+          <label>
+            Quantidade *
+            <input type="number" id="campo-quantidade" min="0" step="1" placeholder="0" required>
+          </label>
+          <label>
+            Estoque mínimo *
+            <input type="number" id="campo-minimo" min="0" step="1" placeholder="0" required>
+          </label>
+          <label>
+            Preço (R$) *
+            <input type="number" id="campo-preco" min="0" step="0.01" placeholder="0,00" required>
+          </label>
+        </div>
+        <p id="form-erro" class="form-erro hidden" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btn-salvar">Adicionar produto</button>
+          <button type="button" class="btn btn-ghost hidden" id="btn-cancelar">Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Busca e filtros -->
+    <section class="panel">
+      <div class="toolbar">
+        <label class="toolbar-search">
+          Buscar
+          <input type="search" id="campo-busca" placeholder="Buscar por nome ou SKU…">
+        </label>
+        <label>
+          Categoria
+          <select id="filtro-categoria">
+            <option value="">Todas as categorias</option>
+            <option>Periféricos</option>
+            <option>Monitores</option>
+            <option>Armazenamento</option>
+            <option>Áudio</option>
+            <option>Rede</option>
+            <option>Acessórios</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>SKU</th>
+              <th>Categoria</th>
+              <th>Qtd.</th>
+              <th>Mínimo</th>
+              <th>Preço</th>
+              <th>Subtotal</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-corpo"></tbody>
+        </table>
+        <p id="lista-vazia" class="lista-vazia hidden">Nenhum produto encontrado com os filtros atuais.</p>
+      </div>
+    </section>
+
+    <!-- Gráfico -->
+    <section class="panel">
+      <h2>Quantidade por categoria</h2>
+      <div id="grafico" class="grafico" aria-label="Gráfico de barras com a quantidade de itens por categoria"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Projeto de portfólio — HTML, CSS e JavaScript puros, com persistência em <code>localStorage</code>. Desenvolvido por Erick Wilker.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
